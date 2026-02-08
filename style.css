@@ -1,0 +1,65 @@
+/* Reset and Black Background */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000 !important;
+    color: white;
+    font-family: 'serif';
+    overflow: hidden;
+}
+
+/* Center Align Headings */
+.overlay {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none; /* Allows clicks to pass through to the canvas */
+    z-index: 5;
+}
+
+h1 {
+    font-size: clamp(2rem, 8vw, 4rem); /* Responsive size */
+    margin: 0;
+    font-weight: normal;
+}
+
+#hint {
+    font-size: 1.2rem;
+    margin-top: 120px;
+    opacity: 0.8;
+    transition: opacity 0.5s ease;
+}
+
+/* Canvas fills the whole screen behind the UI */
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* Centered Clear Button at the bottom */
+.clean-btn {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 10; /* High z-index to stay above canvas */
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.clean-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
